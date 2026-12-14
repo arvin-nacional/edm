@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      body {
+        font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+        color: #071a53;
+        overflow-x: hidden;
+        overflow-y: hidden;
+      }
+
+      .intro-section {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        padding: 80px 24px;
+
+        background:
+          radial-gradient(
+            circle at 90% 20%,
+            rgba(29, 108, 255, 0.13),
+            transparent 31%
+          ),
+          linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+      }
+
+      .intro-section::before {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        right: -220px;
+        top: -250px;
+        border-radius: 50%;
+        border: 1px solid rgba(29, 108, 255, 0.13);
+      }
+
+      .intro-section::after {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        right: 30px;
+        bottom: -180px;
+        border-radius: 50%;
+        border: 1px solid rgba(29, 108, 255, 0.09);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 55px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        margin-bottom: 16px;
+        color: #1466f6;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      .intro-title {
+        margin: 0;
+        color: #071a53;
+        font-size: 60px;
+        white-space: nowrap;
+        font-weight: 700;
+        line-height: 1.03;
+        letter-spacing: -1.5px;
+      }
+
+      .intro-title span {
+        color: #1466f6;
+      }
+
+      .title-line {
+        width: 90px;
+        height: 5px;
+        margin-top: 28px;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #075ce8, #42b3ff);
+      }
+
+      .intro-content {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .intro-copy {
+        margin: 0 0 18px;
+        color: #435273;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .intro-highlight {
+        width: 100%;
+        margin-top: 28px;
+        padding: 22px 24px;
+
+        border-left: 4px solid #1466f6;
+        border-radius: 0 14px 14px 0;
+
+        background: rgba(255, 255, 255, 0.94);
+
+        box-shadow: 0 14px 35px rgba(23, 62, 131, 0.08);
+
+        color: #14275e;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 850px) {
+        .intro-grid {
+          grid-template-columns: 1fr;
+          gap: 38px;
+        }
+
+        .intro-title {
+          font-size: 52px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .intro-section {
+          padding: 55px 20px;
+        }
+
+        .intro-title {
+          font-size: min(44px, 13vw);
+        }
+
+        .intro-copy {
+          font-size: 15px;
+        }
+
+        .intro-highlight {
+          padding: 19px 20px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="intro-section">
+      <div class="container">
+        <div class="intro-grid">
+          <div>
+            <div class="eyebrow">IBM SevOne:</div>
+
+            <h2 class="intro-title">
+              See Beyond<br />the <span>Network</span>
+            </h2>
+
+            <div class="title-line"></div>
+          </div>
+
+          <div class="intro-content">
+            <p class="intro-copy">
+              Join us for an exclusive session on IBM SevOne Network Performance
+              Management.
+            </p>
+
+            <p class="intro-copy">
+              Discover how application-centric network observability can help
+              organizations gain unified visibility, identify performance
+              issues, and streamline troubleshooting across hybrid network
+              environments.
+            </p>
+
+            <div class="intro-highlight">
+              Turning Network Visibility into Performance, Resilience, and
+              Business Value
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

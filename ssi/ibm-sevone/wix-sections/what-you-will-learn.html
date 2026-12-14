@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      body {
+        font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+        overflow-x: hidden;
+        overflow-y: hidden;
+      }
+
+      .learn-section {
+        width: 100%;
+        padding: 80px 24px;
+
+        background:
+          radial-gradient(
+            circle at 5% 100%,
+            rgba(29, 108, 255, 0.08),
+            transparent 28%
+          ),
+          #f6f9ff;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .learn-grid {
+        display: grid;
+
+        grid-template-columns:
+          minmax(260px, 0.75fr)
+          minmax(0, 1.35fr);
+
+        gap: 55px;
+
+        align-items: start;
+      }
+
+      .label {
+        margin-bottom: 12px;
+
+        color: #1466f6;
+
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      .title {
+        margin: 0 0 20px;
+
+        color: #071a53;
+
+        font-size: 46px;
+        font-weight: 700;
+
+        line-height: 1.08;
+
+        letter-spacing: -1px;
+      }
+
+      .description {
+        margin: 0;
+
+        color: #5d6f91;
+
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .learn-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .learn-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        padding: 17px 20px;
+
+        border-radius: 12px;
+        border: 1px solid #dce7f8;
+
+        background: #ffffff;
+
+        box-shadow: 0 8px 24px rgba(9, 42, 100, 0.04);
+      }
+
+      .number {
+        flex: 0 0 35px;
+
+        width: 35px;
+        height: 35px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 9px;
+
+        background: #eaf2ff;
+
+        color: #1466f6;
+
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .learn-text {
+        min-width: 0;
+
+        color: #293b61;
+
+        font-size: 14.5px;
+        font-weight: 500;
+
+        line-height: 1.5;
+      }
+
+      @media (max-width: 800px) {
+        .learn-grid {
+          grid-template-columns: 1fr;
+          gap: 38px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .learn-section {
+          padding: 60px 20px;
+        }
+
+        .title {
+          font-size: 40px;
+        }
+
+        .description {
+          font-size: 15px;
+        }
+
+        .learn-item {
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="learn-section">
+      <div class="container">
+        <div class="learn-grid">
+          <div>
+            <div class="label">WHAT YOU'LL LEARN</div>
+
+            <h2 class="title">From network data to diagnosis.</h2>
+
+            <p class="description">Follow a performance issue from the first unusual metric to its effect on an application and the people using it.</p>
+          </div>
+
+          <div class="learn-list">
+            <div class="learn-item">
+              <div class="number">01</div>
+
+              <div class="learn-text">Monitor physical, virtual, cloud, SDN, SD-WAN, and Wi-Fi networks in one view.</div>
+            </div>
+
+            <div class="learn-item">
+              <div class="number">02</div>
+
+              <div class="learn-text">Use real-time metrics to investigate changes in network performance.</div>
+            </div>
+
+            <div class="learn-item">
+              <div class="number">03</div>
+
+              <div class="learn-text">Recognize abnormal behavior using machine-learning-driven baselines and alerts.</div>
+            </div>
+
+            <div class="learn-item">
+              <div class="number">04</div>
+
+              <div class="learn-text">Connect network performance to applications and end-user experiences.</div>
+            </div>
+
+            <div class="learn-item">
+              <div class="number">05</div>
+
+              <div class="learn-text">Use application-centric insights to narrow down where a problem originates.</div>
+            </div>
+
+            <div class="learn-item">
+              <div class="number">06</div>
+
+              <div class="learn-text">Use performance trends to inform capacity planning and improve service reliability.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

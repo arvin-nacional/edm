@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      body {
+        font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+        overflow-x: hidden;
+        overflow-y: hidden;
+      }
+
+      .audience-section {
+        position: relative;
+
+        width: 100%;
+
+        overflow: hidden;
+
+        padding: 80px 24px;
+
+        color: #ffffff;
+
+        background:
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(33, 117, 255, 0.25),
+            transparent 30%
+          ),
+          linear-gradient(135deg, #061747, #082b6d);
+      }
+
+      .audience-section::before {
+        content: "";
+
+        position: absolute;
+
+        width: 350px;
+        height: 350px;
+
+        left: -220px;
+        bottom: -230px;
+
+        border-radius: 50%;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 980px;
+
+        margin: 0 auto;
+
+        position: relative;
+        z-index: 2;
+      }
+
+      .audience-layout {
+        display: grid;
+
+        grid-template-columns: 275px minmax(0, 1fr);
+
+        gap: 55px;
+
+        align-items: center;
+      }
+
+      .label {
+        margin-bottom: 12px;
+
+        color: #70b8ff;
+
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      .title {
+        margin: 0 0 18px;
+
+        color: #ffffff;
+
+        font-size: 45px;
+        font-weight: 700;
+
+        line-height: 1.08;
+
+        letter-spacing: -1px;
+      }
+
+      .description {
+        margin: 0;
+
+        color: #cbdcfa;
+
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .audience-grid {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+      }
+
+      .audience-item {
+        min-width: 0;
+        min-height: 64px;
+
+        display: flex;
+        align-items: center;
+
+        gap: 13px;
+
+        padding: 16px;
+
+        border-radius: 12px;
+
+        border: 1px solid rgba(255, 255, 255, 0.13);
+
+        background: rgba(255, 255, 255, 0.07);
+
+        color: #ffffff;
+
+        font-size: 13.5px;
+        font-weight: 600;
+
+        line-height: 1.4;
+      }
+
+      .check {
+        flex: 0 0 27px;
+
+        width: 27px;
+        height: 27px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, #176aff, #46b4ff);
+
+        font-size: 12px;
+      }
+
+      @media (max-width: 820px) {
+        .audience-layout {
+          grid-template-columns: 1fr;
+          gap: 38px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .audience-section {
+          padding: 60px 20px;
+        }
+
+        .title {
+          font-size: 40px;
+        }
+
+        .audience-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="audience-section">
+      <div class="container">
+        <div class="audience-layout">
+          <div>
+            <div class="label">WHO SHOULD ATTEND?</div>
+
+            <h2 class="title">Built for technology leaders.</h2>
+
+            <p class="description">
+              This session is designed for leaders responsible for securing,
+              modernizing, and transforming today's enterprise.
+            </p>
+          </div>
+
+          <div class="audience-grid">
+            <div class="audience-item">
+              <span class="check">✓</span>
+              CIOs and CTOs
+            </div>
+
+            <div class="audience-item">
+              <span class="check">✓</span>
+              CISOs and Security Leaders
+            </div>
+
+            <div class="audience-item">
+              <span class="check">✓</span>
+              IT Directors and Managers
+            </div>
+
+            <div class="audience-item">
+              <span class="check">✓</span>
+              Infrastructure & Operations Leaders
+            </div>
+
+            <div class="audience-item">
+              <span class="check">✓</span>
+              Enterprise Architects
+            </div>
+
+            <div class="audience-item">
+              <span class="check">✓</span>
+              DevOps / DevSecOps Leaders
+            </div>
+
+            <div class="audience-item">
+              <span class="check">✓</span>
+              Digital Transformation Leaders
+            </div>
+
+            <div class="audience-item">
+              <span class="check">✓</span>
+              Business & Technology Decision Makers
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

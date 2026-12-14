@@ -1,0 +1,143 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  html, body { margin: 0; padding: 0; width: 100%; }
+  * { box-sizing: border-box; }
+
+  .saviynt-audience-section {
+    --navy:        #1e3a8a;
+    --navy-mid:    #1e40af;
+    --gold:        #e8a020;
+    --gold-pale:   #fffbea;
+    --white:       #ffffff;
+    --text-dark:   #0f172a;
+    --text-mid:    #334155;
+    --text-muted:  #64748b;
+    --border:      #e2e8f0;
+    --section-alt: #f8fafc;
+  }
+
+
+  /* ── WHO SHOULD ATTEND ── */
+  .saviynt-who-attend {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--white);
+    padding: 88px 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .saviynt-who-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .saviynt-section-tag {
+    display: inline-block; font-size: .78rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .8rem;
+  }
+
+  .saviynt-section-title {
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 800;
+    color: var(--text-dark); letter-spacing: -.5px; line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .saviynt-who-intro {
+    font-size: .97rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  /* Pills grid */
+  .saviynt-who-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .saviynt-who-pill {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: .7rem 1.4rem;
+    transition: transform .18s, box-shadow .18s, border-color .18s, background .18s;
+    cursor: default;
+  }
+
+  .saviynt-who-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(22,10,62,.1);
+    border-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .saviynt-who-pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .saviynt-who-pill span {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Priority industries */
+  .saviynt-priority-note {
+    text-align: center;
+    font-size: .88rem;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 1.5rem 2rem;
+    background: var(--section-alt);
+    border-radius: 12px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .saviynt-priority-note strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .saviynt-who-attend { padding: 48px 0; }
+    .saviynt-section-title { font-size: 1.4rem; margin-bottom: 1.2rem; }
+    .saviynt-who-intro { font-size: .88rem; margin-bottom: 2rem; }
+    .saviynt-who-pill { padding: .55rem 1rem; }
+    .saviynt-who-pill span { font-size: .82rem; }
+    .saviynt-who-pill-dot { width: 6px; height: 6px; }
+    .saviynt-priority-note { font-size: .82rem; padding: 1.2rem 1.5rem; }
+  }
+</style>
+<section class="saviynt-audience-section saviynt-who-attend" aria-labelledby="saviynt-audience-title">
+  <div class="saviynt-who-inner">
+    <div style="text-align:center">
+      <span class="saviynt-section-tag">Audience</span>
+      <h2 class="saviynt-section-title" id="saviynt-audience-title">Who Should Attend?</h2>
+    </div>
+    <div class="saviynt-who-grid">
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>CIOs</span></div>
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>CISOs</span></div>
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>Chief AI Officers</span></div>
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>CTOs</span></div>
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>SAP Leaders</span></div>
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>Enterprise Architects</span></div>
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>CFOs</span></div>
+      <div class="saviynt-who-pill"><div class="saviynt-who-pill-dot" aria-hidden="true"></div><span>Risk &amp; Compliance Executives</span></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,284 @@
+<!-- KauSAP CIO Partner Exchange with Saviynt — Event Agenda -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  html, body { margin: 0; padding: 0; width: 100%; }
+  * { box-sizing: border-box; }
+
+  .saviynt-agenda {
+    --navy:        #1e3a8a;
+    --navy-mid:    #1e40af;
+    --gold:        #e8a020;
+    --white:       #ffffff;
+    --text-dark:   #0f172a;
+    --text-mid:    #334155;
+    --text-muted:  #64748b;
+    --border:      #e2e8f0;
+    --section-alt: #f8fafc;
+  }
+
+  /* ── AGENDA SECTION ── */
+  .saviynt-agenda {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--white);
+    padding: 32px 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .saviynt-agenda-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .saviynt-agenda-header {
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .saviynt-agenda .saviynt-section-tag {
+    display: block; font-size: .78rem; font-weight: 700; line-height: 1.4;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); margin: 0 0 8px;
+  }
+
+  .saviynt-agenda .saviynt-section-title {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem); font-weight: 800;
+    color: var(--text-dark); letter-spacing: -.5px; line-height: 1.2;
+  }
+
+  /* \u2500\u2500 TIMELINE \u2500\u2500 */
+  .saviynt-agenda-timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .saviynt-agenda-item {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+
+  /* Time column */
+  .saviynt-agenda-time {
+    width: 150px;
+    min-width: 150px;
+    text-align: right;
+    padding-right: 1.2rem;
+    padding-top: 2px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--navy-mid);
+    line-height: 1.4;
+  }
+
+  /* Dot + line column */
+  .saviynt-agenda-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 28px;
+    min-width: 28px;
+  }
+
+  .saviynt-agenda-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--gold);
+    flex-shrink: 0;
+    margin-top: 4px;
+    z-index: 1;
+  }
+
+  .saviynt-agenda-item.ai-break .saviynt-agenda-dot {
+    background: var(--border);
+    box-shadow: 0 0 0 2px #cbd5e1;
+  }
+
+  .saviynt-agenda-item.ai-lunch .saviynt-agenda-dot {
+    background: var(--navy);
+    box-shadow: 0 0 0 2px var(--navy);
+  }
+
+  .saviynt-agenda-item.ai-end .saviynt-agenda-dot {
+    background: var(--navy-mid);
+    box-shadow: 0 0 0 2px var(--navy-mid);
+  }
+
+  .saviynt-agenda-connector {
+    flex: 1;
+    width: 2px;
+    background: var(--border);
+    margin-top: 4px;
+  }
+
+  .saviynt-agenda-item:last-child .saviynt-agenda-connector {
+    display: none;
+  }
+
+  /* Content column */
+  .saviynt-agenda-content {
+    flex: 1;
+    padding-left: 1.2rem;
+    padding-bottom: 2rem;
+  }
+
+  .saviynt-agenda-item:last-child .saviynt-agenda-content {
+    padding-bottom: 0;
+  }
+
+  .saviynt-agenda-session {
+    font-size: .98rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.45;
+  }
+
+  .saviynt-agenda-desc {
+    font-size: .88rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-top: .4rem;
+  }
+
+  .saviynt-agenda-item.ai-break .saviynt-agenda-session {
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .saviynt-agenda-item.ai-lunch .saviynt-agenda-session {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .saviynt-agenda-item.ai-end .saviynt-agenda-session {
+    font-weight: 700;
+    color: var(--navy-mid);
+  }
+
+  @media (max-width: 600px) {
+    .saviynt-agenda { padding: 32px 0; }
+    .saviynt-agenda-header { margin-bottom: 1rem; }
+    .saviynt-agenda .saviynt-section-title { font-size: 1.4rem; }
+    .saviynt-agenda-time { width: 100px; min-width: 100px; font-size: .7rem; padding-right: .8rem; }
+    .saviynt-agenda-marker { width: 22px; min-width: 22px; }
+    .saviynt-agenda-dot { width: 10px; height: 10px; }
+    .saviynt-agenda-content { padding-left: .7rem; padding-bottom: 1.4rem; }
+    .saviynt-agenda-session { font-size: .88rem; }
+    .saviynt-agenda-desc { font-size: .82rem; }
+  }
+</style>
+<section class="saviynt-agenda" aria-labelledby="saviynt-agenda-title">
+  <div class="saviynt-agenda-inner">
+    <div class="saviynt-agenda-header">
+      <span class="saviynt-section-tag">Program Flow</span>
+      <h2 class="saviynt-section-title" id="saviynt-agenda-title">Event Agenda</h2>
+    </div>
+    <div class="saviynt-agenda-timeline" role="list">
+      <div class="saviynt-agenda-item ai-break" role="listitem">
+        <div class="saviynt-agenda-time">10:00–10:30 AM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Arrival and Registration</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item" role="listitem">
+        <div class="saviynt-agenda-time">10:30–10:40 AM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Welcome Remarks</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item" role="listitem">
+        <div class="saviynt-agenda-time">10:40–10:55 AM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Opening Session: The Evolving SAP Security Landscape</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item" role="listitem">
+        <div class="saviynt-agenda-time">10:55–11:25 AM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Saviynt Insight Session: Securing the AI-Powered Enterprise</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item" role="listitem">
+        <div class="saviynt-agenda-time">11:25–11:55 AM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Customer Experience: Real-World Identity Governance and SAP Security Transformation</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item" role="listitem">
+        <div class="saviynt-agenda-time">11:55 AM–12:00 PM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Introduction to Executive Roundtable</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item ai-lunch" role="listitem">
+        <div class="saviynt-agenda-time">12:00–1:00 PM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Networking Lunch</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item" role="listitem">
+        <div class="saviynt-agenda-time">1:00–1:30 PM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Interactive Executive Roundtable: Modernizing SAP Access, Governing AI and Optimizing License Spend</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item" role="listitem">
+        <div class="saviynt-agenda-time">1:30–1:50 PM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Key Takeaways and Strategic Recommendations</div>
+        </div>
+      </div>
+      <div class="saviynt-agenda-item ai-end" role="listitem">
+        <div class="saviynt-agenda-time">1:50–2:00 PM</div>
+        <div class="saviynt-agenda-marker" aria-hidden="true">
+          <div class="saviynt-agenda-dot"></div>
+          <div class="saviynt-agenda-connector"></div>
+        </div>
+        <div class="saviynt-agenda-content">
+          <div class="saviynt-agenda-session">Closing Remarks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

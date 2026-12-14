@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+
+      body {
+        font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+        overflow-x: hidden;
+        overflow-y: hidden;
+      }
+
+      .event-section {
+        width: 100%;
+
+        padding: 80px 24px;
+
+        background: linear-gradient(180deg, #f6f9ff 0%, #edf4ff 100%);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .label {
+        text-align: center;
+
+        color: #1466f6;
+
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+      }
+
+      .title {
+        margin: 12px 0 40px;
+
+        text-align: center;
+
+        color: #071a53;
+
+        font-size: 46px;
+        font-weight: 700;
+
+        letter-spacing: -1px;
+      }
+
+      .details-card {
+        display: grid;
+
+        grid-template-columns: 0.8fr 0.8fr 1.45fr;
+
+        overflow: hidden;
+
+        border-radius: 17px;
+
+        background: linear-gradient(135deg, #06194f 0%, #092c71 100%);
+
+        box-shadow: 0 22px 50px rgba(8, 36, 90, 0.17);
+      }
+
+      .detail {
+        min-width: 0;
+
+        padding: 28px 25px;
+
+        border-right: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .detail:last-child {
+        border-right: none;
+      }
+
+      .detail-top {
+        display: flex;
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 15px;
+      }
+
+      .detail-icon {
+        flex: 0 0 35px;
+
+        width: 35px;
+        height: 35px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 9px;
+
+        background: #1466f6;
+
+        color: #ffffff;
+
+        font-size: 16px;
+      }
+
+      .detail-label {
+        color: #72bbff;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: 2px;
+      }
+
+      .detail-value {
+        color: #ffffff;
+
+        font-size: 16px;
+        font-weight: 600;
+
+        line-height: 1.5;
+      }
+
+      .limited {
+        margin-top: 24px;
+
+        text-align: center;
+
+        color: #536685;
+
+        font-size: 13px;
+      }
+
+      .limited strong {
+        color: #1466f6;
+      }
+
+      @media (max-width: 750px) {
+        .details-card {
+          grid-template-columns: 1fr;
+        }
+
+        .detail {
+          border-right: none;
+
+          border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+        }
+
+        .detail:last-child {
+          border-bottom: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .event-section {
+          padding: 60px 20px;
+        }
+
+        .title {
+          font-size: 40px;
+        }
+
+        .detail {
+          padding: 26px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="event-section">
+      <div class="container">
+        <div class="label">EVENT DETAILS</div>
+
+        <h2 class="title">Join us in Makati.</h2>
+
+        <div class="details-card">
+          <div class="detail">
+            <div class="detail-top">
+              <div class="detail-icon">📅</div>
+
+              <div class="detail-label">DATE</div>
+            </div>
+
+            <div class="detail-value">18 December 2026<br />Friday</div>
+          </div>
+
+          <div class="detail">
+            <div class="detail-top">
+              <div class="detail-icon">◷</div>
+
+              <div class="detail-label">TIME</div>
+            </div>
+
+            <div class="detail-value">11:00 AM – 3:00 PM</div>
+          </div>
+
+          <div class="detail">
+            <div class="detail-top">
+              <div class="detail-icon">●</div>
+
+              <div class="detail-label">VENUE</div>
+            </div>
+
+            <div class="detail-value">Peking Garden, Greenbelt by Ayala Malls (Greenbelt 5)<br />5 Phase 2, Ayala Center, 4/L, Greenbelt Dr, Makati City</div>
+          </div>
+        </div>
+
+        <div class="limited"><strong>Limited seats available.</strong></div>
+      </div>
+    </section>
+  </body>
+</html>

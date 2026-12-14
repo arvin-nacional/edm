@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Agenda</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; background: #ffffff; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #172b4d; }
+    .agenda { width: 100%; padding: 56px 0; background: #ffffff; }
+    .agenda-inner { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .agenda-header { text-align: center; margin-bottom: 40px; }
+    .section-tag { display: inline-block; margin-bottom: 12px; color: #0f62fe; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .agenda h2 { margin: 0; color: #102a43; font-size: clamp(1.8rem, 3.5vw, 2.65rem); font-weight: 800; letter-spacing: -.6px; line-height: 1.2; }
+    .agenda-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+    .agenda-item { display: flex; position: relative; gap: 0; }
+    .agenda-time { width: 118px; min-width: 118px; padding-top: 1px; padding-right: 1.35rem; text-align: right; color: #0f62fe; font-size: .82rem; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+    .agenda-marker { display: flex; flex-direction: column; align-items: center; width: 30px; min-width: 30px; }
+    .agenda-dot { width: 13px; height: 13px; margin-top: 3px; flex-shrink: 0; border: 3px solid #ffffff; border-radius: 50%; background: #0f62fe; box-shadow: 0 0 0 2px #0f62fe; z-index: 1; }
+    .agenda-connector { flex: 1; width: 2px; margin-top: 4px; background: #cfe0ff; }
+    .agenda-item:last-child .agenda-connector { display: none; }
+    .agenda-content { flex: 1; min-width: 0; padding-left: 1.35rem; padding-bottom: 2rem; text-align: left; }
+    .agenda-item:last-child .agenda-content { padding-bottom: 0; }
+    .agenda-title { margin: 0; color: #102a43; font-size: 1rem; font-weight: 700; line-height: 1.45; }
+    .agenda-description { margin: .4rem 0 0; color: #526579; font-size: .88rem; line-height: 1.6; }
+    .agenda-speakers { margin: .55rem 0 0; padding: 0; list-style: none; color: #526579; font-size: .84rem; line-height: 1.65; }
+    .agenda-speakers li + li { margin-top: .22rem; }
+    .agenda-speakers strong { color: #1b4f9c; font-weight: 600; }
+    .agenda-item.is-break .agenda-title { color: #1b4f9c; }
+    .agenda-item.is-break .agenda-dot { background: #78a9f8; box-shadow: 0 0 0 2px #78a9f8; }
+    .agenda-item.is-final .agenda-dot { background: #102a43; box-shadow: 0 0 0 2px #102a43; }
+    @media (max-width: 600px) {
+      .agenda-header { margin-bottom: 2rem; }
+      .agenda h2 { font-size: 1.4rem; }
+      .agenda-time { width: 75px; min-width: 75px; padding-right: .8rem; font-size: .7rem; }
+      .agenda-marker { width: 22px; min-width: 22px; }
+      .agenda-dot { width: 10px; height: 10px; }
+      .agenda-content { padding-left: .7rem; padding-bottom: 1.4rem; }
+      .agenda-title { font-size: .88rem; }
+      .agenda-description, .agenda-speakers { font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+  <section class="agenda" aria-labelledby="agenda-heading">
+    <div class="agenda-inner">
+    <header class="agenda-header">
+      <span class="section-tag">Program Flow</span>
+      <h2 id="agenda-heading">Event Agenda</h2>
+    </header>
+    <ol class="agenda-list">
+      <li class="agenda-item">
+        <time class="agenda-time" datetime="10:00">10:00 AM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content"><h3 class="agenda-title">Registration and Networking</h3></div>
+      </li>
+      <li class="agenda-item">
+        <time class="agenda-time" datetime="10:30">10:30 AM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content">
+          <h3 class="agenda-title">Welcome Remarks</h3>
+          <ul class="agenda-speakers"><li><strong>Hari Mohan Agrawal</strong>, General Manager<br>Technopaq Inc.</li></ul>
+        </div>
+      </li>
+      <li class="agenda-item">
+        <time class="agenda-time" datetime="10:40">10:40 AM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content">
+          <h3 class="agenda-title">IBM Technology Updates and Roadmap</h3>
+          <ul class="agenda-speakers"><li><strong>Mikki Barcelon</strong>, Ecosystem Leader<br>IBM Philippines</li></ul>
+        </div>
+      </li>
+      <li class="agenda-item">
+        <time class="agenda-time" datetime="11:10">11:10 AM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content">
+          <h3 class="agenda-title">Expand Opportunities with IBM Technology</h3>
+          <ul class="agenda-speakers">
+            <li><strong>Marvin Maymiero</strong>, Brand Technical Sales Specialist, IBM Integration</li>
+            <li><strong>Miguel Cabral</strong>, Senior Solutions Engineer, IBM Confluent</li>
+          </ul>
+        </div>
+      </li>
+      <li class="agenda-item is-break">
+        <time class="agenda-time" datetime="12:00">12:00 PM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content">
+          <h3 class="agenda-title">Lunch and Networking</h3>
+        </div>
+      </li>
+      <li class="agenda-item">
+        <time class="agenda-time" datetime="13:00">01:00 PM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content"><h3 class="agenda-title">Open Forum and Q&amp;A</h3></div>
+      </li>
+      <li class="agenda-item">
+        <time class="agenda-time" datetime="13:30">01:30 PM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content"><h3 class="agenda-title">Partner Updates &amp; Next Steps</h3></div>
+      </li>
+      <li class="agenda-item">
+        <time class="agenda-time" datetime="13:45">01:45 PM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span><span class="agenda-connector"></span></div>
+        <div class="agenda-content"><h3 class="agenda-title">Closing Remarks &amp; Group Photo</h3><ul class="agenda-speakers"><li><strong>Jowie Cruzillo</strong>, Business Unit Head - IBM<br>Technopaq Inc.</li></ul></div>
+      </li>
+      <li class="agenda-item is-final">
+        <time class="agenda-time" datetime="14:00">02:00 PM</time>
+        <div class="agenda-marker" aria-hidden="true"><span class="agenda-dot"></span></div>
+        <div class="agenda-content"><h3 class="agenda-title">End</h3></div>
+      </li>
+    </ol>
+    </div>
+  </section>
+</body>
+</html>

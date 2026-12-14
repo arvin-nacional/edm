@@ -1,0 +1,621 @@
+<!-- =============================================
+SECTION: Event Agenda
+Beyond Uptime: The Future of IT Resiliency
+Wix HTML — 980px safe width / scroll disabled
+============================================= -->
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+  /* =============================================
+RESET
+============================================= */
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* =============================================
+SECTION
+============================================= */
+
+  .bu-agenda {
+    position: relative;
+
+    width: 100%;
+    overflow: hidden;
+
+    font-family: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+  }
+
+  /* Decorative circle */
+
+  .bu-agenda::before {
+    content: "";
+
+    position: absolute;
+
+    width: 430px;
+    height: 430px;
+
+    right: -250px;
+    top: -270px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(20, 102, 246, 0.12);
+  }
+
+  /* =============================================
+SAFE AREA
+============================================= */
+
+  .bu-agenda-inner {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 980px;
+
+    margin: 0 auto;
+    padding: 72 32px;
+
+    background:
+      radial-gradient(
+        circle at 92% 8%,
+        rgba(31, 108, 255, 0.15),
+        transparent 29%
+      ),
+      linear-gradient(135deg, #ffffff 0%, #f5f9ff 58%, #edf5ff 100%);
+  }
+
+  /* =============================================
+SECTION HEADER
+============================================= */
+
+  .bu-agenda-heading {
+    text-align: center;
+    margin-bottom: 46px;
+  }
+
+  .bu-agenda-tag {
+    display: inline-block;
+
+    margin-bottom: 13px;
+
+    padding: 6px 15px;
+
+    border-radius: 100px;
+
+    background: #e9f2ff;
+
+    color: #1466f6;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+  }
+
+  .bu-agenda-title {
+    margin: 0;
+
+    color: #071a53;
+
+    font-size: clamp(34px, 4vw, 48px);
+
+    font-weight: 700;
+    line-height: 1.08;
+
+    letter-spacing: -1px;
+  }
+
+  .bu-agenda-description {
+    max-width: 600px;
+
+    margin: 14px auto 0;
+
+    color: #647495;
+
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* =============================================
+TIMELINE WRAPPER
+============================================= */
+
+  .bu-timeline {
+    position: relative;
+  }
+
+  /* =============================================
+TIMELINE ITEM
+============================================= */
+
+  .bu-item {
+    display: grid;
+
+    grid-template-columns:
+      105px
+      34px
+      minmax(0, 1fr);
+
+    position: relative;
+  }
+
+  /* =============================================
+TIME
+============================================= */
+
+  .bu-time {
+    padding-top: 3px;
+    padding-right: 16px;
+
+    text-align: right;
+
+    color: #1466f6;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+  }
+
+  /* =============================================
+MARKER
+============================================= */
+
+  .bu-marker {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bu-dot {
+    position: relative;
+    z-index: 2;
+
+    width: 12px;
+    height: 12px;
+
+    margin-top: 4px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #1466f6;
+
+    border: 3px solid #ffffff;
+
+    box-shadow: 0 0 0 2px #1466f6;
+  }
+
+  .bu-line {
+    width: 2px;
+
+    flex: 1;
+
+    min-height: 45px;
+
+    margin-top: 5px;
+
+    background: linear-gradient(180deg, #bdd4ff, #dfeafb);
+  }
+
+  .bu-item:last-child .bu-line {
+    display: none;
+  }
+
+  /* =============================================
+CONTENT
+============================================= */
+
+  .bu-content {
+    min-width: 0;
+
+    padding-left: 18px;
+    padding-bottom: 30px;
+  }
+
+  .bu-session {
+    color: #071a53;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    line-height: 1.45;
+  }
+
+  .bu-session.highlight {
+    color: #1466f6;
+    font-weight: 700;
+  }
+
+  .bu-speakers {
+    margin-top: 6px;
+
+    color: #617192;
+
+    font-size: 13px;
+    font-style: italic;
+
+    line-height: 1.55;
+  }
+
+  .bu-company {
+    display: inline-block;
+
+    margin-top: 5px;
+
+    color: #5c6f91;
+
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* =============================================
+SPECIAL ITEMS
+============================================= */
+
+  /* Registration */
+
+  .bu-item.registration .bu-dot {
+    background: #479dff;
+
+    box-shadow: 0 0 0 2px #479dff;
+  }
+
+  /* Fireside discussions */
+
+  .bu-item.fireside .bu-session {
+    color: #1466f6;
+    font-weight: 700;
+  }
+
+  /* Coffee */
+
+  .bu-item.break .bu-dot {
+    background: #91a4c3;
+
+    box-shadow: 0 0 0 2px #91a4c3;
+  }
+
+  .bu-item.break .bu-session {
+    color: #64748b;
+  }
+
+  /* Dinner */
+
+  .bu-item.dinner .bu-dot {
+    background: #063c98;
+
+    box-shadow: 0 0 0 2px #063c98;
+  }
+
+  .bu-item.dinner .bu-session {
+    color: #063c98;
+    font-weight: 700;
+  }
+
+  /* End */
+
+  .bu-item.end .bu-dot {
+    background: #071a53;
+
+    box-shadow: 0 0 0 2px #071a53;
+  }
+
+  .bu-item.end .bu-session,
+  .bu-item.end .bu-time {
+    color: #071a53;
+    font-weight: 700;
+  }
+
+  /* =============================================
+BOTTOM ACCENT
+============================================= */
+
+  .bu-agenda-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 24px;
+  }
+
+  .bu-footer-line {
+    width: 55px;
+    height: 3px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(90deg, #1466f6, #50b8ff);
+  }
+
+  .bu-footer-text {
+    color: #1466f6;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+  }
+
+  /* =============================================
+MOBILE
+============================================= */
+
+  @media (max-width: 640px) {
+    .bu-agenda {
+      padding: 55px 0 60px;
+    }
+
+    .bu-agenda-inner {
+      padding: 0 20px;
+    }
+
+    .bu-agenda-heading {
+      margin-bottom: 36px;
+    }
+
+    .bu-agenda-title {
+      font-size: 34px;
+    }
+
+    .bu-agenda-description {
+      font-size: 14px;
+    }
+
+    .bu-item {
+      grid-template-columns:
+        72px
+        24px
+        minmax(0, 1fr);
+    }
+
+    .bu-time {
+      padding-right: 8px;
+
+      font-size: 11px;
+    }
+
+    .bu-dot {
+      width: 9px;
+
+      height: 9px;
+
+      border-width: 2px;
+    }
+
+    .bu-content {
+      padding-left: 11px;
+
+      padding-bottom: 24px;
+    }
+
+    .bu-session {
+      font-size: 14px;
+    }
+
+    .bu-speakers,
+    .bu-company {
+      font-size: 12px;
+    }
+  }
+</style>
+
+<section class="bu-agenda">
+  <div class="bu-agenda-inner">
+    <!-- =====================================
+    HEADER
+    ====================================== -->
+
+    <div class="bu-agenda-heading">
+      <span class="bu-agenda-tag"> Event Program </span>
+
+      <h2 class="bu-agenda-title">Agenda</h2>
+
+      <p class="bu-agenda-description">
+        An afternoon of conversations, insights, and collaboration focused on
+        building a more resilient future for IT.
+      </p>
+    </div>
+
+    <!-- =====================================
+    TIMELINE
+    ====================================== -->
+
+    <div class="bu-timeline">
+      <!-- 03:00 PM -->
+
+      <div class="bu-item registration">
+        <div class="bu-time">03:00 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">Guest Registration and Arrival</div>
+        </div>
+      </div>
+
+      <!-- 03:30 PM -->
+
+      <div class="bu-item">
+        <div class="bu-time">03:30 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">Opening Remarks</div>
+
+          <div class="bu-speakers">
+            Ryan Uy, Officer-In-Charge, Davao Branch, StrategicSynergy, Inc.
+
+            <br />
+
+            Romeo Santos, Senior Enterprise Group Manager, StrategicSynergy,
+            Inc.
+          </div>
+        </div>
+      </div>
+
+      <!-- 03:45 PM -->
+
+      <div class="bu-item fireside">
+        <div class="bu-time">03:45 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">First Fireside Discussion</div>
+
+          <span class="bu-company"> IBM / SSI </span>
+        </div>
+      </div>
+
+      <!-- 04:15 PM -->
+
+      <div class="bu-item break">
+        <div class="bu-time">04:15 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">Coffee Break</div>
+        </div>
+      </div>
+
+      <!-- 04:30 PM -->
+
+      <div class="bu-item fireside">
+        <div class="bu-time">04:30 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">Second Fireside Discussion</div>
+
+          <span class="bu-company"> IBM / SSI </span>
+        </div>
+      </div>
+
+      <!-- 05:00 PM -->
+
+      <div class="bu-item fireside">
+        <div class="bu-time">05:00 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">Third Fireside Discussion</div>
+
+          <span class="bu-company"> IBM / SSI </span>
+        </div>
+      </div>
+
+      <!-- 05:15 PM -->
+
+      <div class="bu-item">
+        <div class="bu-time">05:15 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">Closing Remarks</div>
+
+          <div class="bu-speakers">
+            Celbar Arioja, Vismin Sales Manager, StrategicSynergy, Inc.
+          </div>
+        </div>
+      </div>
+
+      <!-- 05:30 PM -->
+
+      <div class="bu-item dinner">
+        <div class="bu-time">05:30 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+
+          <div class="bu-line"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">Post Event Discussion Dinner</div>
+        </div>
+      </div>
+
+      <!-- 07:00 PM -->
+
+      <div class="bu-item end">
+        <div class="bu-time">07:00 PM</div>
+
+        <div class="bu-marker">
+          <div class="bu-dot"></div>
+        </div>
+
+        <div class="bu-content">
+          <div class="bu-session">End</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================
+    BOTTOM ACCENT
+    ====================================== -->
+
+    <div class="bu-agenda-footer">
+      <div class="bu-footer-line"></div>
+
+      <div class="bu-footer-text">BUILD. PROTECT. RECOVER.</div>
+
+      <div class="bu-footer-line"></div>
+    </div>
+  </div>
+</section>
